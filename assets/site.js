@@ -14,8 +14,8 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode: ignore */ } },
 };
 
-// Language: ?lang=en|ar, then the saved choice, then Arabic.
-function setLang(lang) {
+// Language: ?lang=en|ar, then a saved manual choice, then the browser language.
+function setLang(lang, remember = false) {
   const html = document.documentElement;
   html.lang = lang;
   html.dir = lang === "ar" ? "rtl" : "ltr";
@@ -25,13 +25,22 @@ function setLang(lang) {
     el.placeholder = lang === "ar" ? el.dataset.phAr : el.dataset.phEn;
   });
   document.querySelectorAll("option[data-ar]").forEach((o) => { o.textContent = o.dataset[lang]; });
-  store.set("lang", lang);
+  if (remember) store.set("lang-choice", lang);
 }
 const urlLang = new URLSearchParams(location.search).get("lang");
-setLang(urlLang === "en" || urlLang === "ar" ? urlLang : store.get("lang") || "ar");
+const savedLang = store.get("lang-choice");
+const browserLang = (navigator.languages?.[0] || navigator.language || "en").toLowerCase();
+const defaultLang = browserLang.startsWith("ar") ? "ar" : "en";
+setLang(
+  urlLang === "en" || urlLang === "ar"
+    ? urlLang
+    : savedLang === "en" || savedLang === "ar"
+      ? savedLang
+      : defaultLang,
+);
 
 document.querySelectorAll("[data-toggle-lang]").forEach((b) =>
-  b.addEventListener("click", () => setLang(document.documentElement.lang === "ar" ? "en" : "ar")),
+  b.addEventListener("click", () => setLang(document.documentElement.lang === "ar" ? "en" : "ar", true)),
 );
 
 // Theme: follows the system until the visitor picks one.

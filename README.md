@@ -32,3 +32,4 @@ CNAME                 apps.ebraheem.dev
 
 ## Preview locally
 Run `python3 -m http.server 8000` from the repository root, then open http://localhost:8000 (add `?lang=en` for English).
+By default, the language follows the browser's preferred Arabic or English setting. Manual selections are remembered, and `?lang=en` or `?lang=ar` overrides the preference.
