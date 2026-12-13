@@ -25,11 +25,10 @@ CNAME                 apps.ebraheem.dev
 2. Optional: replace the drawn app picture on the pharmacy page with real screenshots (demo data only).
 
 ## Publish
-1. Create a public GitHub repo (e.g. `apps`) and push the contents of this folder to `main`.
-2. Repo → Settings → Pages → Source: "Deploy from a branch", branch `main`, folder `/ (root)`.
-3. On the same page, set Custom domain to `apps.ebraheem.dev` **before** adding DNS (prevents subdomain takeover).
-4. At your DNS provider add: `CNAME  apps  ->  <your-github-username>.github.io`. No wildcard records.
-5. Wait for the certificate, then tick "Enforce HTTPS". `.dev` is HTTPS-only, so the site won't open until then.
+1. Push the repository to GitHub. The Pages workflow deploys this `site/` folder on every push to `master`.
+2. Repo → Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+3. Set the Custom domain to `apps.ebraheem.dev`. At your DNS provider add `CNAME  apps  ->  <your-github-username>.github.io`. No wildcard records.
+4. Wait for the certificate, then tick "Enforce HTTPS". `.dev` is HTTPS-only, so the site won't open until then.
 
 ## Preview locally
 `python3 -m http.server 8000` in this folder, then open http://localhost:8000 (add `?lang=en` for English).
