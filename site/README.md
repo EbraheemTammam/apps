@@ -25,7 +25,7 @@ CNAME                 apps.ebraheem.dev
 2. Optional: replace the drawn app picture on the pharmacy page with real screenshots (demo data only).
 
 ## Publish
-1. Push the repository to GitHub. The Pages workflow deploys this `site/` folder on every push to `master`.
+1. Push the repository to GitHub. The Pages workflow deploys this `site/` folder when `site/` or the workflow changes on `master`.
 2. Repo → Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 3. Set the Custom domain to `apps.ebraheem.dev`. At your DNS provider add `CNAME  apps  ->  <your-github-username>.github.io`. No wildcard records.
 4. Wait for the certificate, then tick "Enforce HTTPS". `.dev` is HTTPS-only, so the site won't open until then.
