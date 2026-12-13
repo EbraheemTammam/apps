@@ -5,7 +5,7 @@ or stored on the site.
 
 ```
 index.html            home page: lists the products (cards) and a general contact form
-pharmacy/index.html   pharmacy app page (+ its favicon.ico)
+pharmacy/index.html   pharmacy app page, product name شريط / Shareet (+ its favicon.ico)
 assets/site.css       shared styles and colors (tokens at the top; light and dark)
 assets/site.js        language and theme switches, WhatsApp links, contact forms
 assets/icons.svg      shared icons, used as <use href="…/icons.svg#i-name">

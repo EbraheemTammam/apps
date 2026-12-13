@@ -273,3 +273,4 @@ a.product:hover { transform: translateY(-2px); border-color: var(--brand); }
 @media (max-width: 860px) { .why { grid-template-columns: 1fr; } }
 .crumb { font-size: 14px; color: var(--muted); text-decoration: none; display: inline-flex; gap: 6px; align-items: center; margin-bottom: 14px; }
 .crumb:hover { color: var(--text); }
+.product-sub { display: block; color: var(--muted); font-size: 15px; margin: -2px 0 6px; }
