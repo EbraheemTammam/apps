@@ -29,8 +29,16 @@ function setLang(lang, remember = false) {
 }
 const urlLang = new URLSearchParams(location.search).get("lang");
 const savedLang = store.get("lang-choice");
-const browserLang = (navigator.languages?.[0] || navigator.language || "en").toLowerCase();
-const defaultLang = browserLang.startsWith("ar") ? "ar" : "en";
+// Many buyers in Egypt use a browser set to English, so Arabic also wins when the visitor's
+// time zone is in the Arab region. Everyone else gets their browser's choice of Arabic or English.
+const browserLangs = (navigator.languages?.length ? navigator.languages : [navigator.language || "en"])
+  .map((l) => String(l).toLowerCase());
+let timeZone = "";
+try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { /* old browser */ }
+const arabTimeZones = /^(Africa\/(Cairo|Khartoum|Tripoli|Tunis|Algiers|Casablanca)|Asia\/(Riyadh|Dubai|Kuwait|Qatar|Bahrain|Muscat|Amman|Baghdad|Beirut|Damascus|Aden|Gaza|Hebron))$/;
+const defaultLang = browserLangs[0].startsWith("ar") || arabTimeZones.test(timeZone)
+  || (!browserLangs[0].startsWith("en") && browserLangs.some((l) => l.startsWith("ar")))
+  ? "ar" : "en";
 setLang(
   urlLang === "en" || urlLang === "ar"
     ? urlLang
