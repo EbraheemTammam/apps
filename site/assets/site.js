@@ -1,0 +1,94 @@
+// apps.ebraheem.dev: language and theme toggles, WhatsApp links and the contact form.
+// No data leaves the page except through the WhatsApp link the visitor opens themselves.
+
+// ---- Settings: fill these in before publishing ----------------------------------
+const SITE = {
+  // WhatsApp number in international format, digits only (Egypt: 20 + number without the leading 0),
+  // for example "201001234567". While empty, the WhatsApp buttons scroll to the contact section instead.
+  whatsapp: "",
+};
+// -----------------------------------------------------------------------------------
+
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode: ignore */ } },
+};
+
+// Language: ?lang=en|ar, then the saved choice, then Arabic.
+function setLang(lang) {
+  const html = document.documentElement;
+  html.lang = lang;
+  html.dir = lang === "ar" ? "rtl" : "ltr";
+  const t = document.querySelector("title");
+  if (t && t.dataset[lang]) t.textContent = t.dataset[lang];
+  document.querySelectorAll("[data-ph-ar]").forEach((el) => {
+    el.placeholder = lang === "ar" ? el.dataset.phAr : el.dataset.phEn;
+  });
+  document.querySelectorAll("option[data-ar]").forEach((o) => { o.textContent = o.dataset[lang]; });
+  store.set("lang", lang);
+}
+const urlLang = new URLSearchParams(location.search).get("lang");
+setLang(urlLang === "en" || urlLang === "ar" ? urlLang : store.get("lang") || "ar");
+
+document.querySelectorAll("[data-toggle-lang]").forEach((b) =>
+  b.addEventListener("click", () => setLang(document.documentElement.lang === "ar" ? "en" : "ar")),
+);
+
+// Theme: follows the system until the visitor picks one.
+const savedTheme = store.get("theme");
+if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+document.querySelectorAll("[data-toggle-theme]").forEach((b) =>
+  b.addEventListener("click", () => {
+    const dark = document.documentElement.dataset.theme
+      ? document.documentElement.dataset.theme === "dark"
+      : matchMedia("(prefers-color-scheme: dark)").matches;
+    const next = dark ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    store.set("theme", next);
+  }),
+);
+
+// WhatsApp
+function waLink(text) {
+  return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
+}
+function openWhatsApp(text) {
+  if (!SITE.whatsapp) {
+    document.getElementById("contact")?.scrollIntoView();
+    return;
+  }
+  window.open(waLink(text), "_blank", "noopener");
+}
+document.querySelectorAll("[data-wa]").forEach((a) => {
+  const msg = () => (document.documentElement.lang === "ar" ? a.dataset.waAr : a.dataset.waEn) || "";
+  if (SITE.whatsapp) a.href = waLink(msg());
+  a.addEventListener("click", (e) => {
+    e.preventDefault();
+    openWhatsApp(msg());
+  });
+});
+
+// Contact form: builds a WhatsApp message from the fields (nothing is sent to a server).
+// The form's data-product-ar / data-product-en say which product the message is about.
+// Every field with a data-label-ar / data-label-en attribute is added to the message.
+const form = document.getElementById("lead-form");
+form?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const ar = document.documentElement.lang === "ar";
+  const product = ar ? form.dataset.productAr : form.dataset.productEn;
+  const lines = [ar ? `السلام عليكم، أنا مهتم بـ ${product}.` : `Hello, I'm interested in ${product}.`];
+  form.querySelectorAll("[data-label-ar]").forEach((el) => {
+    const value = (el.value || "").trim();
+    if (value) lines.push(`${ar ? el.dataset.labelAr : el.dataset.labelEn}: ${value}`);
+  });
+  const text = lines.join("\n");
+  if (!SITE.whatsapp) {
+    const out = document.getElementById("form-fallback");
+    if (out) out.hidden = false;
+    return;
+  }
+  window.open(waLink(text), "_blank", "noopener");
+});
+
+const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();
