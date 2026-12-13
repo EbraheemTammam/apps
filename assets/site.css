@@ -201,6 +201,10 @@ section { padding: 64px 0; }
 .plan .price { font-size: 22px; font-weight: 700; margin: 4px 0 12px; }
 .plan ul { padding-inline-start: 20px; margin: 0 0 18px; color: var(--muted); font-size: 15.5px; }
 .plan .btn { margin-top: auto; }
+.setup-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 36px; }
+@media (max-width: 860px) { .setup-options { grid-template-columns: 1fr; } }
+.setup-option h3 { margin-top: 0; }
+.pricing-head { margin-top: 40px; }
 .trial-note { margin-top: 22px; display: flex; gap: 14px; align-items: flex-start; }
 
 /* FAQ */
