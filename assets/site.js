@@ -5,7 +5,7 @@
 const SITE = {
   // WhatsApp number in international format, digits only (Egypt: 20 + number without the leading 0),
   // for example "201001234567". While empty, the WhatsApp buttons scroll to the contact section instead.
-  whatsapp: "",
+  whatsapp: "201095197459",
 };
 // -----------------------------------------------------------------------------------
 
